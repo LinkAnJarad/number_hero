@@ -5,7 +5,8 @@
   var instanceCount = 0;
   var HARD_LIMIT = 2000000;
   var MAX_RULE_LENGTH = 12;
-  var BOARD_CELLS = 31;
+  var MIN_VISIBLE_CELLS = 9;
+  var MAX_VISIBLE_CELLS = 101;
   var DIRECTIONS = ['up', 'right', 'down', 'left'];
   var ARROWS = ['↑', '→', '↓', '←'];
   var DX = [0, 1, 0, -1];
@@ -45,6 +46,7 @@
             '<div class="ant-card-heading"><span>YOUR EXPERIMENT</span><span class="ant-active-rule">ACTIVE: RL</span></div>' +
             '<div class="ant-actions"><button class="ant-play ant-primary" type="button">▶ Play</button><button class="ant-step" type="button">Step once</button><button class="ant-reset" type="button">↺ Reset</button></div>' +
             '<div class="ant-speed"><label for="' + id + 'speed"><strong>Speed</strong><output class="ant-speed-value" for="' + id + 'speed">60 steps/sec</output></label><input id="' + id + 'speed" type="range" min="1" max="2000" value="60" step="1"><div><span>Slow</span><span>Fast</span></div></div>' +
+            '<div class="ant-grid-size"><label for="' + id + 'grid-range"><strong>Visible grid size</strong><span>cells per side</span></label><div class="ant-grid-controls"><input id="' + id + 'grid-range" class="ant-grid-range" type="range" min="9" max="101" step="1" value="31" aria-describedby="' + id + 'grid-help"><input id="' + id + 'grid-number" class="ant-grid-number" type="number" inputmode="numeric" min="9" max="101" step="1" value="31" aria-label="Visible grid size in cells per side" aria-describedby="' + id + 'grid-help ' + id + 'grid-error"></div><p id="' + id + 'grid-help">Choose 9–101 cells per side. This zooms the view; the world stays infinite and the ant keeps its place.</p><p id="' + id + 'grid-error" class="ant-grid-error" aria-live="polite"></p></div>' +
             '<div class="ant-rule-card"><label for="' + id + 'rule">TURN RULES</label><div class="ant-rule-row"><input id="' + id + 'rule" class="ant-rule-input" type="text" value="RL" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="' + id + 'rule-help"><button class="ant-apply-rule" type="button">Apply &amp; reset</button></div><p id="' + id + 'rule-help" class="ant-rule-help">One letter per state, in order. Applying a rule resets the ant.</p><p class="ant-rule-message" aria-live="polite"></p></div>' +
             '<p class="ant-explain"><b>R</b> right · <b>L</b> left · <b>U</b> U-turn · <b>N</b> no turn. On each tile, the ant turns, changes that tile to the <b>next state</b> (wrapping around), then moves forward. In classic white/black, RL means right on white and left on black.</p>' +
             '<div class="ant-palette-heading"><label for="' + id + 'palette">STATE COLORS &amp; RULES</label><select id="' + id + 'palette" class="ant-palette"><option value="classic">Classic</option><option value="playground">Playground</option><option value="sunset">Sunset</option><option value="custom">Custom</option></select></div>' +
@@ -72,6 +74,9 @@
     var cancelButton = find('.ant-cancel');
     var speedInput = find('#' + id + 'speed');
     var speedValue = find('.ant-speed-value');
+    var gridRange = find('.ant-grid-range');
+    var gridNumber = find('.ant-grid-number');
+    var gridError = find('.ant-grid-error');
     var ruleInput = find('.ant-rule-input');
     var ruleMessage = find('.ant-rule-message');
     var applyRule = find('.ant-apply-rule');
@@ -85,6 +90,7 @@
     var limitButton = find('.ant-apply-limit');
     var limitError = find('.ant-limit-error');
     var rules = 'RL';
+    var boardCells = 31;
     var colors = PALETTES.classic.slice();
     var customColors = colors.slice();
     var maximum = 100000;
@@ -130,7 +136,7 @@
       iteration += 1;
     }
     function followAnt() {
-      var edge = Math.floor(BOARD_CELLS / 2) - 3;
+      var edge = Math.floor(boardCells / 2) - 3;
       if (x > viewX + edge) viewX = x - edge;
       if (x < viewX - edge) viewX = x + edge;
       if (y > viewY + edge) viewY = y - edge;
@@ -146,13 +152,13 @@
         canvas.width = pixels; canvas.height = pixels;
       }
       context.setTransform(pixels / width, 0, 0, pixels / width, 0, 0);
-      var cell = width / BOARD_CELLS;
-      var left = viewX - Math.floor(BOARD_CELLS / 2);
-      var top = viewY - Math.floor(BOARD_CELLS / 2);
+      var cell = width / boardCells;
+      var left = viewX - Math.floor(boardCells / 2);
+      var top = viewY - Math.floor(boardCells / 2);
       context.fillStyle = colors[0];
       context.fillRect(0, 0, width, width);
-      for (var row = 0; row < BOARD_CELLS; row += 1) {
-        for (var col = 0; col < BOARD_CELLS; col += 1) {
+      for (var row = 0; row < boardCells; row += 1) {
+        for (var col = 0; col < boardCells; col += 1) {
           var gridX = left + col, gridY = top + row;
           if (Math.abs(gridX) > HARD_LIMIT || Math.abs(gridY) > HARD_LIMIT) continue;
           var state = tiles.get(cellKey(gridX, gridY));
@@ -163,9 +169,9 @@
         }
       }
       context.strokeStyle = 'rgba(128, 128, 128, .48)';
-      context.lineWidth = 0.7;
+      context.lineWidth = Math.min(0.7, cell * 0.12);
       context.beginPath();
-      for (var i = 1; i < BOARD_CELLS; i += 1) {
+      for (var i = 1; i < boardCells; i += 1) {
         context.moveTo(i * cell, 0); context.lineTo(i * cell, width);
         context.moveTo(0, i * cell); context.lineTo(width, i * cell);
       }
@@ -189,7 +195,7 @@
       countEl.textContent = format(iteration);
       positionEl.textContent = '(' + format(x) + ', ' + format(y) + ')';
       directionEl.textContent = ARROWS[direction] + ' ' + DIRECTIONS[direction].charAt(0).toUpperCase() + DIRECTIONS[direction].slice(1);
-      canvas.setAttribute('aria-label', 'Ant grid, iteration ' + format(iteration) + ', ant at ' + x + ', ' + y + ', facing ' + DIRECTIONS[direction] + '. The view follows the ant.');
+      canvas.setAttribute('aria-label', 'Ant grid, iteration ' + format(iteration) + ', ant at ' + x + ', ' + y + ', facing ' + DIRECTIONS[direction] + '. The view shows ' + boardCells + ' by ' + boardCells + ' tiles and follows the ant.');
       playButton.disabled = skipping || iteration >= maximum;
       stepButton.disabled = skipping || iteration >= maximum;
       jumpButton.disabled = skipping;
@@ -293,6 +299,22 @@
     });
     resetButton.addEventListener('click', function () { resetGame(); });
     speedInput.addEventListener('input', function () { speedValue.textContent = format(Number(speedInput.value)) + ' steps/sec'; });
+    function updateGridSize() {
+      var value = wholeNumber(gridNumber.value);
+      if (value === null || value < MIN_VISIBLE_CELLS || value > MAX_VISIBLE_CELLS) {
+        setError(gridNumber, gridError, 'Enter a whole number from 9 to 101. The current view is ' + boardCells + ' × ' + boardCells + '.');
+        return;
+      }
+      setError(gridNumber, gridError, '');
+      boardCells = value;
+      gridRange.value = String(value);
+      render();
+    }
+    gridNumber.addEventListener('input', updateGridSize);
+    gridRange.addEventListener('input', function () {
+      gridNumber.value = gridRange.value;
+      updateGridSize();
+    });
     ruleInput.addEventListener('input', function () {
       var draft = ruleInput.value.trim().toUpperCase();
       setError(ruleInput, ruleMessage, '');

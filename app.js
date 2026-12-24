@@ -32,13 +32,6 @@
   updateScore();
 
   function initFactory(container, onWin) {
-    const levels = [
-      { start: 3, target: 16, slots: 2, name: 'A little warm-up', tip: 'Try adding first, then doubling your new number.' },
-      { start: 3, target: 28, slots: 3, name: 'Power up', tip: 'Squaring a number means multiplying it by itself.' },
-      { start: 11, target: 14, slots: 3, name: 'Remainder maker', tip: '11 ÷ 4 leaves a remainder of 3. That is what % 4 gives you!' },
-      { start: 12, target: 18, slots: 3, name: 'Divide and conquer', tip: 'Sometimes making a number smaller is the first step forward.' },
-      { start: 7, target: 24, slots: 2, name: 'A fork in the road', tip: 'The IF machine doubles even numbers. Otherwise, it adds 5.', mustUse: 'split' }
-    ];
     const machines = [
       { id: 'add', label: '+5', name: 'ADD FIVE', description: 'Add 5', run: n => n + 5 },
       { id: 'double', label: '×2', name: 'DOUBLE', description: 'Multiply by 2', run: n => n * 2 },
@@ -47,7 +40,48 @@
       { id: 'modulo', label: '%4', name: 'REMAINDER', description: 'Find the remainder after dividing by 4', run: n => n % 4 },
       { id: 'split', label: 'IF', name: 'EVEN?', description: 'If even, double; otherwise, add 5', run: n => n % 2 === 0 ? n * 2 : n + 5 }
     ];
+    const randomItem = items => items[Math.floor(Math.random() * items.length)];
+    const randomStart = () => 2 + Math.floor(Math.random() * 14);
+
+    // Generate a solution first, so every challenge is solvable with its available machines.
+    function generateLevel(previous) {
+      for (let attempt = 0; attempt < 128; attempt += 1) {
+        const start = randomStart();
+        const slots = Math.random() < 0.5 ? 2 : 3;
+        const mustUse = Math.random() < 0.25 ? 'split' : null;
+        const available = machines.filter(machine => machine.id !== 'split' || mustUse);
+        const solution = [];
+        let value = start;
+        for (let step = 0; step < slots; step += 1) {
+          const needsSplitter = mustUse && step === slots - 1 && !solution.some(machine => machine.id === 'split');
+          const choices = available.filter(machine => {
+            if (needsSplitter && machine.id !== 'split') return false;
+            if (machine.id === 'divide' && value % 3 !== 0) return false;
+            const next = machine.run(value);
+            return Number.isInteger(next) && next >= 0 && next <= 144 && next !== value;
+          });
+          if (!choices.length) break;
+          const machine = randomItem(choices);
+          solution.push(machine);
+          value = machine.run(value);
+        }
+        const oneMove = available.some(machine => (!mustUse || machine.id === mustUse) && machine.run(start) === value);
+        const repeated = previous && previous.start === start && previous.target === value && previous.slots === slots && previous.mustUse === mustUse;
+        if (solution.length === slots && value > 0 && value !== start && !oneMove && !repeated) {
+          return { start, target: value, slots, mustUse, solution };
+        }
+      }
+      // A bounded fallback still produces a fresh, two-machine puzzle.
+      let start = randomStart();
+      if (previous && previous.start === start && previous.target === (start + 5) * 2 && previous.slots === 2 && !previous.mustUse) {
+        start = start === 15 ? 2 : start + 1;
+      }
+      return { start, target: (start + 5) * 2, slots: 2, mustUse: null, solution: [machines[0], machines[1]] };
+    }
+
+    const sessionId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
     let levelIndex = 0;
+    let level = generateLevel(null);
     let belt = [];
     let reported = false;
     const format = number => {
@@ -56,17 +90,16 @@
     };
 
     function renderLevel() {
-      const level = levels[levelIndex];
       belt = [];
       reported = false;
       container.innerHTML = `
         <div class="game-top">
-          <div><p class="eyebrow">01 / THE NUMBER LAB</p><h2 class="game-title">Number Factory<span class="lime-dot">.</span></h2><p class="game-description">Big numbers start with little moves. Build a machine and see where it takes you.</p></div>
+          <div><p class="eyebrow">01 / THE NUMBER LAB</p><h2 class="game-title">Number Factory<span class="lime-dot">.</span></h2><p class="game-description">A fresh number puzzle every time. Build a machine and see where it takes you.</p></div>
           <span class="game-tag">MATH IN MOTION ✳</span>
         </div>
         <div class="play-layout">
           <div class="play-area">
-            <div class="board-heading"><div><h3>Build your number machine</h3><p>Tap machines to add them to the conveyor.</p></div><span class="level-pill">ROUND ${String(levelIndex + 1).padStart(2, '0')} / ${String(levels.length).padStart(2, '0')}</span></div>
+            <div class="board-heading"><div><h3>Build your number machine</h3><p>Tap machines to add them to the conveyor.</p></div><span class="level-pill">CHALLENGE ${String(levelIndex + 1).padStart(2, '0')}</span></div>
             <div class="factory-conveyor" aria-label="Number machine conveyor">
               <div class="conveyor-labels"><span>YOUR CONVEYOR BELT</span><span>LEFT TO RIGHT →</span></div>
               <div class="conveyor-line">
@@ -86,7 +119,7 @@
           <aside class="mission-side">
             <div class="mission-side-inner">
               <div>
-                <p class="side-label">YOUR MISSION / ${level.name.toUpperCase()}</p>
+                <p class="side-label">YOUR MISSION / A FRESH PUZZLE</p>
                 <div class="target-box"><small>MAKE THIS NUMBER</small><strong class="target-number">${level.target}</strong><span class="target-binary">YOU'VE GOT THIS! ✳</span></div>
                 <p class="side-copy">Turn <strong>${level.start}</strong> into <strong>${level.target}</strong> using up to ${level.slots} machines. ${level.mustUse ? 'Use the IF machine at least once!' : 'Experiment as much as you like!'}</p>
               </div>
@@ -94,8 +127,8 @@
                 <div class="readout"><span>Current output</span><strong class="factory-readout">${level.start}</strong></div>
                 <div class="readout"><span>Machines used</span><strong class="factory-used">0 / ${level.slots}</strong></div>
                 <div class="game-feedback" role="status" aria-live="polite"></div>
-                <div class="side-actions"><button class="action-btn factory-next" type="button" disabled>${levelIndex === levels.length - 1 ? 'PLAY AGAIN ↺' : 'NEXT CHALLENGE →'}</button><button class="secondary-btn factory-reset" type="button">CLEAR BELT ↺</button></div>
-                <div class="tip-box gate-tip"><strong>A LITTLE HINT ✳</strong>${level.tip}</div>
+                <div class="side-actions"><button class="action-btn factory-next" type="button">TRY ANOTHER ↗</button><button class="secondary-btn factory-reset" type="button">CLEAR BELT ↺</button></div>
+                <div class="tip-box gate-tip"><strong>A LITTLE HINT ✳</strong>One possible solution starts with ${level.solution[0].label}. You can use a machine more than once.</div>
               </div>
             </div>
           </aside>
@@ -104,7 +137,6 @@
     }
 
     function update() {
-      const level = levels[levelIndex];
       let result = level.start;
       let branchText = '';
       const values = belt.map(machine => {
@@ -130,37 +162,50 @@
       const feedback = container.querySelector('.game-feedback');
       feedback.classList.toggle('is-success', success);
       feedback.textContent = success ? `Nice work! You made ${level.target}. ✨` : matches && level.mustUse ? 'The number matches! Now try it with the IF machine.' : belt.length === level.slots ? `Output: ${format(result)}. Tap a machine on the belt to remove it.` : belt.length ? `Output: ${format(result)}. Keep experimenting!` : 'Pick a machine to get started.';
-      container.querySelector('.factory-next').disabled = !success;
+      const next = container.querySelector('.factory-next');
+      next.textContent = success ? 'NEXT CHALLENGE →' : 'TRY ANOTHER ↗';
+      next.dataset.solved = String(success);
       if (success && !reported) {
         reported = true;
-        onWin('factory', `factory-${levelIndex + 1}`);
+        onWin('factory', `factory-generated-${sessionId}-${levelIndex + 1}`);
       }
     }
 
+    function focusAfterChange(target, keyboard) {
+      if (!target) return;
+      if (keyboard) target.focus();
+      else target.focus({ preventScroll: true });
+    }
     container.addEventListener('click', event => {
       const machineButton = event.target.closest('[data-machine]');
       const slotButton = event.target.closest('[data-slot]');
-      if (machineButton && belt.length < levels[levelIndex].slots) {
+      const nextButton = event.target.closest('.factory-next');
+      const keyboard = event.detail === 0;
+      if (machineButton && belt.length < level.slots) {
+        const preserveFocus = keyboard || document.activeElement === machineButton;
         const machine = machines.find(item => item.id === machineButton.dataset.machine);
         if (machine) {
           belt.push(machine);
           update();
-          if (event.detail === 0 && belt.length === levels[levelIndex].slots) {
+          if (preserveFocus && belt.length === level.slots) {
             const next = container.querySelector('.factory-next');
-            (next.disabled ? container.querySelector('[data-slot]') : next).focus();
+            focusAfterChange(next.dataset.solved === 'true' ? next : container.querySelector('[data-slot]'), keyboard);
           }
         }
       } else if (slotButton) {
+        const preserveFocus = keyboard || document.activeElement === slotButton;
         belt.splice(Number(slotButton.dataset.slot), 1);
         update();
-        if (event.detail === 0) container.querySelector('[data-machine]').focus();
+        if (preserveFocus) focusAfterChange(container.querySelector('[data-machine]'), keyboard);
       } else if (event.target.closest('.factory-reset')) {
         belt = [];
         update();
-      } else if (event.target.closest('.factory-next') && !event.target.closest('.factory-next').disabled) {
-        levelIndex = (levelIndex + 1) % levels.length;
+      } else if (nextButton) {
+        const preserveFocus = keyboard || document.activeElement === nextButton;
+        levelIndex += 1;
+        level = generateLevel(level);
         renderLevel();
-        if (event.detail === 0) container.querySelector('[data-machine]').focus();
+        if (preserveFocus) focusAfterChange(container.querySelector('[data-machine]'), keyboard);
       }
     });
     renderLevel();

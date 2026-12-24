@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ee">
+  <meta name="description" content="Three playful, hands-on games for curious minds.">
+  <title>Number Hero — The thinking playground</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner page-width">
+      <a class="brand" href="index.html" aria-label="Number Hero home">
+        <span class="brand-mark" aria-hidden="true"><span>✳</span></span>
+        <span class="brand-copy"><strong>NUMBER HERO<span class="brand-period">.</span></strong><small>THE THINKING PLAYGROUND</small></span>
+      </a>
+      <div class="header-right">
+        <span class="header-note">A LITTLE SMARTER EVERY PLAY <span aria-hidden="true">↗</span></span>
+        <div class="score-chip" aria-label="Challenges solved"><span class="score-star" aria-hidden="true">★</span><span><small>CHALLENGES SOLVED</small><strong id="total-score">00</strong></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-width">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> WELCOME TO YOUR BRAIN'S HAPPY PLACE</p>
+        <h1 id="hero-title">BIG IDEAS.<br><span>little games.</span></h1>
+        <p class="hero-description">A playground for curious minds. Pick a game, make a move, and see what happens.</p>
+        <a class="hero-link" href="#games">LET'S PLAY <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+        <div class="art-card art-card-back"><span>101</span><small>THINK<br>OUTSIDE<br>THE BOX</small></div>
+        <div class="art-card art-card-front"><span class="art-face">:)</span><span class="art-card-caption">MADE FOR<br>CURIOUS MINDS</span><span class="art-arrow">↗</span></div>
+        <span class="art-caption">A LITTLE PLAY GOES A LONG WAY&nbsp; ✳</span>
+      </div>
+    </section>
+
+    <section id="games" class="games-section" aria-labelledby="games-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span class="mini-dash"></span> THE GAME COLLECTION</p><h2 id="games-title">Pick your playground<span class="lime-dot">.</span></h2></div>
+        <p>THREE WAYS TO GET THOSE GEARS TURNING <span aria-hidden="true">↙</span></p>
+      </div>
+      <div class="arcade-grid">
+        <a class="arcade-card" href="factory.html">
+          <span class="arcade-card-top"><span>01 / NUMBER PLAY</span><span aria-hidden="true">↗</span></span>
+          <div class="arcade-preview preview-factory" aria-hidden="true"><span class="preview-start">3</span><span class="preview-arrow">→</span><span class="preview-machine">+5</span><span class="preview-machine preview-machine-lime">×2</span><span class="preview-arrow">→</span><span class="preview-result">16</span></div>
+          <span class="arcade-card-body"><span class="arcade-card-title">Number Factory<span>.</span></span><span class="arcade-card-description">Build a conveyor of clever machines to make your target number.</span><span class="arcade-card-footer"><span>5 CHALLENGES · MATH</span><strong>PLAY GAME ↗</strong></span></span>
+        </a>
+        <a class="arcade-card" href="graph.html">
+          <span class="arcade-card-top"><span>02 / GRAPHING</span><span aria-hidden="true">↗</span></span>
+          <div class="arcade-preview preview-graph" aria-hidden="true"><svg viewBox="0 0 300 150" role="presentation"><defs><pattern id="preview-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d8cceb" stroke-width="1"/></pattern></defs><rect width="300" height="150" fill="url(#preview-grid)"/><path d="M 0 75 H 300 M 150 0 V 150" stroke="#263025" stroke-width="2"/><path d="M 53 150 L 205 0" stroke="#7754d8" stroke-width="5"/><circle cx="170" cy="34" r="13" fill="#ffba9e" stroke="#263025" stroke-width="2"/><path d="M170 26 L172 32 L178 32 L173 36 L175 42 L170 38 L165 42 L167 36 L162 32 L168 32 Z" fill="#fffefa"/></svg><span>y = mx + b</span></div>
+          <span class="arcade-card-body"><span class="arcade-card-title">Graphing Arcade<span>.</span></span><span class="arcade-card-description">Draw a line, find your slope, and send it through the star.</span><span class="arcade-card-footer"><span>6 CHALLENGES · ALGEBRA</span><strong>PLAY GAME ↗</strong></span></span>
+        </a>
+        <a class="arcade-card" href="ant.html">
+          <span class="arcade-card-top"><span>03 / LITTLE RULES, BIG PATTERNS</span><span aria-hidden="true">↗</span></span>
+          <div class="arcade-preview preview-ant" aria-hidden="true"><div class="ant-preview-grid"><span class="ant-cell ant-cell-one"></span><span class="ant-cell ant-cell-two"></span><span class="ant-cell ant-cell-three"></span><span class="ant-cell ant-cell-four"></span><span class="ant-cell ant-cell-five"></span><span class="ant-preview-bug">▲</span></div><span class="ant-preview-label">TURN.<br>FLIP.<br>REPEAT. <b>✳</b></span></div>
+          <span class="arcade-card-body"><span class="arcade-card-title">Langton's Ant<span>.</span></span><span class="arcade-card-description">Give a tiny ant a few rules and watch surprising patterns grow.</span><span class="arcade-card-footer"><span>OPEN-ENDED · LOGIC</span><strong>EXPLORE ↗</strong></span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="bottom-note" aria-label="A note from Number Hero"><span class="bottom-note-icon" aria-hidden="true">✺</span><p><strong>Getting it wrong is part of the fun.</strong><br>Try something. Change something. That's how the good stuff happens.</p><span class="bottom-note-end" aria-hidden="true">KEEP<br>GOING ↗</span></section>
+  </main>
+  <footer class="site-footer page-width"><strong>NUMBER HERO<span>.</span></strong><p>MADE FOR BIG THINKERS &amp; LITTLE VICTORIES <span aria-hidden="true">✳</span></p><a href="#top">BACK TO TOP ↑</a></footer>
+  <noscript><div class="noscript-message">The games need JavaScript to run. Please enable JavaScript and reload the page.</div></noscript>
+</body>
+</html>

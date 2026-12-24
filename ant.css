@@ -1,0 +1,106 @@
+/* Langton's Ant styles are scoped to the standalone game. */
+.ant-root {
+  --ant-ink: #211f25;
+  --ant-paper: #fff8e9;
+  --ant-violet: #7357d9;
+  --ant-lime: #d6f57d;
+  --ant-coral: #ff927a;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 24px 28px 32px;
+  color: var(--ant-ink);
+  font: 15px/1.4 ui-rounded, "Trebuchet MS", Arial, sans-serif;
+}
+.ant-root *, .ant-root *::before, .ant-root *::after { box-sizing: border-box; }
+.ant-root button, .ant-root input, .ant-root select { font: inherit; color: inherit; }
+.ant-root button { cursor: pointer; }
+.ant-root button:focus-visible, .ant-root input:focus-visible, .ant-root select:focus-visible { outline: 3px solid #6243d1; outline-offset: 3px; }
+.ant-root button:disabled { cursor: not-allowed; opacity: .48; box-shadow: none; }
+.ant-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 5px 4px 22px; }
+.ant-eyebrow { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; color: #51428f; font-size: 11px; font-weight: 900; letter-spacing: .14em; }
+.ant-eyebrow span { color: #e16755; font-size: 18px; line-height: 1; }
+.ant-header h2 { margin: 0; font-size: clamp(32px, 4.5vw, 49px); font-weight: 900; letter-spacing: -.055em; line-height: 1.02; }
+.ant-header h2 span { color: #7151d4; }
+.ant-intro { max-width: 510px; margin: 9px 0 0; color: #625a64; font-size: 14px; line-height: 1.5; }
+.ant-badge { flex-shrink: 0; display: flex; align-items: center; gap: 9px; padding: 10px 13px; border: 2px solid var(--ant-ink); border-radius: 13px; background: var(--ant-lime); box-shadow: 3px 3px 0 var(--ant-ink); font-size: 10px; font-weight: 900; letter-spacing: .06em; line-height: 1.2; transform: rotate(3deg); }
+.ant-badge span { font-size: 28px; line-height: 1; }
+.ant-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr); gap: 18px; align-items: start; }
+.ant-board, .ant-controls { min-width: 0; border: 2px solid var(--ant-ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ant-ink); }
+.ant-board { padding: 19px 20px 17px; background: #f2edff; }
+.ant-board-top, .ant-board-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 7px 12px; font-size: 10px; font-weight: 900; letter-spacing: .07em; }
+.ant-board-top { margin-bottom: 12px; }
+.ant-board-top strong { display: inline-flex; align-items: center; gap: 7px; }
+.ant-board-top i { width: 9px; height: 9px; border: 1.5px solid var(--ant-ink); border-radius: 50%; background: var(--ant-coral); }
+.ant-board-top > span { color: #6b6277; }
+.ant-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border: 2px solid var(--ant-ink); border-radius: 9px; background: #fff; }
+.ant-board-bottom { margin-top: 10px; color: #625a64; font-size: 10px; letter-spacing: 0; }
+.ant-board-bottom b { color: #f1674c; font-size: 15px; -webkit-text-stroke: .5px var(--ant-ink); }
+.ant-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.ant-stats > div { min-width: 0; padding: 10px; border: 1.5px solid var(--ant-ink); border-radius: 9px; background: #fffaf2; }
+.ant-stats small, .ant-stats strong { display: block; overflow-wrap: anywhere; }
+.ant-stats small { color: #706777; font-size: 9px; font-weight: 900; letter-spacing: .08em; }
+.ant-stats strong { margin-top: 3px; font-size: clamp(14px, 2vw, 19px); font-weight: 900; line-height: 1.2; }
+.ant-status { min-height: 40px; margin: 12px 0 0; padding: 10px 11px; border: 1.5px solid #c6b6ea; border-radius: 9px; background: #faf7ff; font-size: 12px; font-weight: 700; line-height: 1.45; }
+.ant-progress { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 10px; margin-top: 10px; padding: 10px; border: 1.5px solid var(--ant-ink); border-radius: 9px; background: var(--ant-lime); }
+.ant-progress[hidden] { display: none; }
+.ant-progress > div { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; font-weight: 900; }
+.ant-progress-bar { width: 100%; height: 12px; accent-color: var(--ant-violet); }
+.ant-progress .ant-cancel { grid-column: 2; grid-row: 1 / span 2; min-height: 40px; padding: 7px 10px; background: #fffaf2; }
+.ant-controls { padding: 20px; background: var(--ant-paper); }
+.ant-card-heading, .ant-palette-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ant-card-heading > span:first-child, .ant-palette-heading > label, .ant-rule-card > label, .ant-jump-card > label, .ant-limit-card > label { font-size: 10px; font-weight: 900; letter-spacing: .09em; }
+.ant-card-heading > span:first-child { color: #76657b; }
+.ant-active-rule { max-width: 75%; overflow-wrap: anywhere; padding: 6px 8px; border: 1.5px solid var(--ant-ink); border-radius: 7px; background: var(--ant-lime); font-size: 10px; font-weight: 900; letter-spacing: .04em; }
+.ant-actions { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 8px; margin-top: 13px; }
+.ant-root button { min-height: 44px; padding: 8px 10px; border: 2px solid var(--ant-ink); border-radius: 9px; background: #fffaf2; font-size: 12px; font-weight: 900; line-height: 1.2; }
+.ant-root button:hover:not(:disabled) { background: #eee7da; }
+.ant-root .ant-primary { background: var(--ant-violet); box-shadow: 2px 2px 0 var(--ant-ink); color: #fff; }
+.ant-root .ant-primary:hover:not(:disabled) { background: #5d42c2; }
+.ant-speed { margin: 18px 1px 17px; }
+.ant-speed label, .ant-speed > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ant-speed label { font-size: 12px; }
+.ant-speed output { color: #654db2; font-weight: 900; }
+.ant-speed input { width: 100%; min-height: 24px; margin: 4px 0 0; accent-color: var(--ant-violet); }
+.ant-speed > div { color: #766e79; font-size: 10px; font-weight: 700; }
+.ant-rule-card { padding: 12px; border: 2px solid var(--ant-ink); border-radius: 11px; background: #e9e0ff; }
+.ant-rule-row, .ant-field-row { display: flex; gap: 7px; margin-top: 7px; }
+.ant-root .ant-rule-input, .ant-root .ant-field-row input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 2px solid var(--ant-ink); border-radius: 8px; background: #fff; font-size: 16px; font-weight: 900; }
+.ant-root .ant-rule-input { color: #44328b; text-transform: uppercase; letter-spacing: .08em; }
+.ant-rule-row button, .ant-field-row button { flex-shrink: 0; }
+.ant-rule-help, .ant-jump-card > p, .ant-limit-card > p, .ant-palette-help { margin: 7px 0 0; color: #625a64; font-size: 11px; font-weight: 700; line-height: 1.45; }
+.ant-rule-message:not(:empty), .ant-jump-error:not(:empty), .ant-limit-error:not(:empty) { color: #a12f22; font-size: 11px; font-weight: 900; }
+.ant-rule-message:empty, .ant-jump-error:empty, .ant-limit-error:empty { display: none; }
+.ant-root input[aria-invalid="true"] { border-color: #c54e3a; background: #fff4ef; }
+.ant-explain { margin: 14px 1px 17px; color: #625a64; font-size: 12px; line-height: 1.55; }
+.ant-explain b { color: var(--ant-ink); }
+.ant-palette-heading select { min-height: 38px; max-width: 55%; padding: 5px 9px; border: 1.5px solid var(--ant-ink); border-radius: 8px; background: #fff; font-size: 12px; font-weight: 900; }
+.ant-palette-help { margin-bottom: 10px; }
+.ant-legend { display: grid; gap: 5px; }
+.ant-legend-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 7px; padding: 5px 8px; border: 1.5px solid #d6cfd7; border-radius: 8px; background: #fffdf7; }
+.ant-color-label { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 11px; font-weight: 900; }
+.ant-color-label input { flex: none; width: 36px; height: 32px; padding: 2px; border: 1.5px solid var(--ant-ink); border-radius: 6px; background: #fff; cursor: pointer; }
+.ant-legend-detail { font-size: 11px; font-weight: 700; line-height: 1.3; }
+.ant-hex { color: #756d78; font-size: 9px; font-weight: 900; }
+.ant-jump-card, .ant-limit-card { margin-top: 16px; padding-top: 14px; border-top: 1px solid #d7cecc; }
+@media (max-width: 800px) {
+  .ant-layout { grid-template-columns: 1fr; gap: 14px; }
+  .ant-board { max-width: none; }
+}
+@media (max-width: 480px) {
+  .ant-root { padding: 18px 14px 24px; }
+  .ant-header { align-items: flex-start; }
+  .ant-badge { gap: 4px; padding: 8px; font-size: 8px; }
+  .ant-badge span { font-size: 21px; }
+  .ant-board, .ant-controls { padding: 15px 12px; }
+  .ant-board-top { font-size: 9px; }
+  .ant-stats { gap: 5px; }
+  .ant-stats > div { padding: 8px 6px; }
+  .ant-stats small { font-size: 8px; }
+  .ant-actions { gap: 5px; }
+  .ant-root button { padding-inline: 7px; font-size: 11px; }
+  .ant-legend-row { grid-template-columns: 95px minmax(0, 1fr); }
+  .ant-hex { grid-column: 2; margin-top: -4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ant-root button { transition: background-color .15s ease; }
+}

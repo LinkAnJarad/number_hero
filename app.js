@@ -181,31 +181,36 @@
       const slotButton = event.target.closest('[data-slot]');
       const nextButton = event.target.closest('.factory-next');
       const keyboard = event.detail === 0;
+      const active = document.activeElement;
+      const focusInPanel = active && container.contains(active);
+      const focusedSlot = focusInPanel && active.closest('[data-slot]');
+      const focusedMachine = focusInPanel && active.closest('[data-machine]');
       if (machineButton && belt.length < level.slots) {
-        const preserveFocus = keyboard || document.activeElement === machineButton;
         const machine = machines.find(item => item.id === machineButton.dataset.machine);
         if (machine) {
           belt.push(machine);
           update();
-          if (preserveFocus && belt.length === level.slots) {
+          if (focusedSlot) {
+            // Every slot is recreated when the belt changes.
+            focusAfterChange(container.querySelector('[data-slot]'), keyboard);
+          } else if (belt.length === level.slots && (keyboard || focusedMachine)) {
             const next = container.querySelector('.factory-next');
             focusAfterChange(next.dataset.solved === 'true' ? next : container.querySelector('[data-slot]'), keyboard);
           }
         }
       } else if (slotButton) {
-        const preserveFocus = keyboard || document.activeElement === slotButton;
         belt.splice(Number(slotButton.dataset.slot), 1);
         update();
-        if (preserveFocus) focusAfterChange(container.querySelector('[data-machine]'), keyboard);
+        if (keyboard || focusedSlot) focusAfterChange(container.querySelector('[data-machine]'), keyboard);
       } else if (event.target.closest('.factory-reset')) {
         belt = [];
         update();
+        if (focusedSlot) focusAfterChange(container.querySelector('[data-machine]'), keyboard);
       } else if (nextButton) {
-        const preserveFocus = keyboard || document.activeElement === nextButton;
         levelIndex += 1;
         level = generateLevel(level);
         renderLevel();
-        if (preserveFocus) focusAfterChange(container.querySelector('[data-machine]'), keyboard);
+        if (keyboard || focusInPanel) focusAfterChange(container.querySelector('[data-machine]'), keyboard);
       }
     });
     renderLevel();

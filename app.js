@@ -219,7 +219,11 @@
   const factoryPanel = document.getElementById('panel-factory');
   const graphPanel = document.getElementById('panel-graph');
   const antPanel = document.getElementById('panel-ant');
+  const collatzPanel = document.getElementById('panel-collatz');
+  const pythagoreanPanel = document.getElementById('panel-pythagorean');
   if (factoryPanel) initFactory(factoryPanel, recordWin);
   if (graphPanel && typeof window.initGraphGame === 'function') window.initGraphGame(graphPanel, recordWin);
   if (antPanel && typeof window.initAntGame === 'function') window.initAntGame(antPanel);
+  if (collatzPanel && typeof window.initCollatzGame === 'function') window.initCollatzGame(collatzPanel);
+  if (pythagoreanPanel && typeof window.initPythagoreanGame === 'function') window.initPythagoreanGame(pythagoreanPanel, recordWin);
 })();

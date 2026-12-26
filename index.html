@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6ee">
-  <meta name="description" content="Three playful, hands-on games for curious minds.">
+  <meta name="description" content="Five playful, hands-on games for curious minds.">
   <title>Number Hero — The thinking playground</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -42,7 +42,7 @@
     <section id="games" class="games-section" aria-labelledby="games-title">
       <div class="section-heading">
         <div><p class="eyebrow"><span class="mini-dash"></span> THE GAME COLLECTION</p><h2 id="games-title">Pick your playground<span class="lime-dot">.</span></h2></div>
-        <p>THREE WAYS TO GET THOSE GEARS TURNING <span aria-hidden="true">↙</span></p>
+        <p>FIVE WAYS TO GET THOSE GEARS TURNING <span aria-hidden="true">↙</span></p>
       </div>
       <div class="arcade-grid">
         <a class="arcade-card" href="factory.html">
@@ -59,6 +59,28 @@
           <span class="arcade-card-top"><span>03 / LITTLE RULES, BIG PATTERNS</span><span aria-hidden="true">↗</span></span>
           <div class="arcade-preview preview-ant" aria-hidden="true"><div class="ant-preview-grid"><span class="ant-cell ant-cell-one"></span><span class="ant-cell ant-cell-two"></span><span class="ant-cell ant-cell-three"></span><span class="ant-cell ant-cell-four"></span><span class="ant-cell ant-cell-five"></span><span class="ant-preview-bug">▲</span></div><span class="ant-preview-label">TURN.<br>FLIP.<br>REPEAT. <b>✳</b></span></div>
           <span class="arcade-card-body"><span class="arcade-card-title">Langton's Ant<span>.</span></span><span class="arcade-card-description">Give a tiny ant a few rules and watch surprising patterns grow.</span><span class="arcade-card-footer"><span>OPEN-ENDED · LOGIC</span><strong>EXPLORE ↗</strong></span></span>
+        </a>
+        <a class="arcade-card" href="collatz.html">
+          <span class="arcade-card-top"><span>04 / NUMBER PATTERNS</span><span aria-hidden="true">↗</span></span>
+          <div class="arcade-preview preview-collatz" aria-hidden="true">
+            <svg viewBox="0 0 300 150" role="presentation"><defs><pattern id="collatz-preview-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#d9d2e8" stroke-width="1"/></pattern></defs><rect width="300" height="150" fill="url(#collatz-preview-grid)"/><path d="M18 126 L56 82 L83 103 L111 51 L140 94 L169 31 L199 75 L226 42 L254 90 L282 118" fill="none" stroke="#7357d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="169" cy="31" r="7" fill="#ff927a" stroke="#20291f" stroke-width="2"/><circle cx="282" cy="118" r="7" fill="#cdf568" stroke="#20291f" stroke-width="2"/></svg>
+            <span class="collatz-preview-equation">27 → 82 → 41 → …</span><span class="collatz-preview-rule">TRY A RULE ✳</span>
+          </div>
+          <span class="arcade-card-body"><span class="arcade-card-title">Collatz Tinker Lab<span>.</span></span><span class="arcade-card-description">Change a number rule, follow the zig-zag, and hunt for loops.</span><span class="arcade-card-footer"><span>OPEN-ENDED · PATTERNS</span><strong>EXPLORE ↗</strong></span></span>
+        </a>
+        <a class="arcade-card" href="pythagorean.html">
+          <span class="arcade-card-top"><span>05 / GEOMETRY</span><span aria-hidden="true">↗</span></span>
+          <div class="arcade-preview preview-pythagorean" aria-hidden="true">
+            <svg viewBox="0 0 300 150" role="presentation">
+              <polygon points="80,88 128,88 80,48" fill="#fffefa" stroke="#20291f" stroke-width="2"/>
+              <polygon points="80,88 128,88 128,136 80,136" fill="#ffc2ae" stroke="#20291f" stroke-width="2"/>
+              <polygon points="80,48 80,88 40,88 40,48" fill="#d4c3f6" stroke="#20291f" stroke-width="2"/>
+              <polygon points="128,88 80,48 120,0 168,40" fill="#cdf568" stroke="#20291f" stroke-width="2"/>
+              <path d="M 89 88 L 89 79 L 80 79" fill="none" stroke="#20291f" stroke-width="2"/>
+            </svg>
+            <span class="pyth-preview-equation">a² + b² = c²</span><span class="pyth-preview-pour">POUR! ✳</span>
+          </div>
+          <span class="arcade-card-body"><span class="arcade-card-title">Pythagorean Pour<span>.</span></span><span class="arcade-card-description">Find a missing triangle side, then pour two square areas into the big one.</span><span class="arcade-card-footer"><span>FRESH PUZZLES · GEOMETRY</span><strong>PLAY GAME ↗</strong></span></span>
         </a>
       </div>
     </section>

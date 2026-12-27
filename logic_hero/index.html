@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <title>logiclab — a little space for logic</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="logic.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html#games" aria-label="logiclab — back to all Number Hero games" title="Back to all games">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M7 10h7a6 6 0 0 1 0 12H7V10Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 13h3M4 19h3M20 16h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="27" cy="16" r="2" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">logiclab<span>.</span></span>
+      <span class="brand-caption">CIRCUIT PLAYGROUND</span>
+    </a>
+    <button class="reset-button" id="resetButton" type="button" title="Restore the example circuit">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 6.5M4 5v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Reset example</span>
+    </button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Component library">
+      <div class="sidebar-intro">
+        <h2>Components</h2>
+        <p>Select to add to the canvas</p>
+      </div>
+      <div class="library-groups">
+        <section class="library-section input-section" aria-labelledby="inputsHeading">
+          <div class="section-label"><h3 id="inputsHeading">INPUT</h3></div>
+          <div class="input-grid">
+            <button class="library-item input-item" type="button" data-add="toggle">
+              <span class="library-icon toggle-icon" aria-hidden="true"><span></span></span>
+              <span class="item-name">Switch</span><span class="item-plus" aria-hidden="true">+</span>
+            </button>
+            <button class="library-item input-item" type="button" data-add="input4"><span class="library-icon number-library-icon" aria-hidden="true">#</span><span class="item-name">4-bit input</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item input-item" type="button" data-add="input8"><span class="library-icon number-library-icon" aria-hidden="true">#</span><span class="item-name">8-bit input</span><span class="item-plus" aria-hidden="true">+</span></button>
+          </div>
+        </section>
+
+        <section class="library-section gates-section" aria-labelledby="gatesHeading">
+          <div class="section-label"><h3 id="gatesHeading">GATES</h3></div>
+          <div class="gate-grid">
+            <button class="library-item gate-item" type="button" data-add="not"><span class="mini-gate" aria-hidden="true">1</span><span class="item-name">NOT</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item gate-item" type="button" data-add="and"><span class="mini-gate" aria-hidden="true">&amp;</span><span class="item-name">AND</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item gate-item" type="button" data-add="or"><span class="mini-gate" aria-hidden="true">≥1</span><span class="item-name">OR</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item gate-item" type="button" data-add="nand"><span class="mini-gate" aria-hidden="true">&amp;</span><span class="item-name">NAND</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item gate-item" type="button" data-add="xor"><span class="mini-gate" aria-hidden="true">=1</span><span class="item-name">XOR</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item gate-item" type="button" data-add="nor"><span class="mini-gate" aria-hidden="true">≥1</span><span class="item-name">NOR</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item gate-item" type="button" data-add="xnor"><span class="mini-gate" aria-hidden="true">=1</span><span class="item-name">XNOR</span><span class="item-plus" aria-hidden="true">+</span></button>
+          </div>
+        </section>
+
+        <section class="library-section output-section" aria-labelledby="outputsHeading">
+          <div class="section-label"><h3 id="outputsHeading">OUTPUT</h3></div>
+          <div class="output-grid">
+            <button class="library-item output-item" type="button" data-add="bulb"><span class="library-icon bulb-library-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6m-5 3h4M8.2 14.1a6 6 0 1 1 7.6 0c-.7.6-1 1.2-1.1 2H9.3c-.1-.8-.4-1.4-1.1-2Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="item-name">Lightbulb</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item output-item" type="button" data-add="display4"><span class="library-icon display-icon" aria-hidden="true">8.</span><span class="item-name">4-bit display</span><span class="item-plus" aria-hidden="true">+</span></button>
+            <button class="library-item output-item" type="button" data-add="display8"><span class="library-icon display-icon" aria-hidden="true">8.</span><span class="item-name">8-bit display</span><span class="item-plus" aria-hidden="true">+</span></button>
+          </div>
+        </section>
+
+        <section class="library-section custom-section" aria-labelledby="customHeading">
+          <div class="section-label"><h3 id="customHeading">YOUR COMPONENTS</h3></div>
+          <p class="custom-library-note">Saved in this tab until it closes.</p>
+          <div class="custom-library" id="customLibrary"></div>
+          <p class="custom-empty" id="customEmpty">Group blocks on the canvas to create one.</p>
+        </section>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <section class="board-frame" aria-label="Circuit workspace">
+        <div class="board-toolbar">
+          <div class="board-title"><span class="board-live-dot"></span><strong>Canvas</strong><span class="toolbar-divider"></span><span id="circuitLabel">Half adder example</span></div>
+          <div class="board-actions">
+            <span class="connection-hint" id="connectionHint" aria-live="polite">Select an output, then an input</span>
+            <button class="group-button" id="startGroup" type="button">Create component</button>
+            <button class="text-action" id="selectAllGroup" type="button" hidden>Select all</button>
+            <button class="group-button" id="configureGroup" type="button" hidden disabled>Choose pins</button>
+            <button class="text-action" id="cancelGroup" type="button" hidden>Cancel</button>
+            <button class="text-action" id="cancelConnection" type="button" hidden>Cancel</button>
+            <button class="text-action danger-action" id="deleteWire" type="button" hidden>Delete wire</button>
+            <button class="clear-button" id="clearButton" type="button" title="Clear the canvas">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2m2 0-.7 11H7.7L7 7m3 3v5m4-5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clear</span>
+            </button>
+          </div>
+        </div>
+        <div class="board-scroller" id="boardScroller" tabindex="0" aria-label="Circuit canvas; scroll to explore">
+          <div class="board" id="board">
+            <div class="sample-caption" id="sampleCaption"><span>EXAMPLE CIRCUIT</span><strong>Half adder</strong><p>Flip a switch and follow the signal.</p></div>
+            <div class="empty-state" id="emptyState" hidden><span>＋</span><strong>Start with a component</strong><p>Choose one from the library to begin.</p></div>
+            <svg class="wires" id="wires" aria-label="Circuit wires"></svg>
+            <div class="nodes" id="nodes"></div>
+          </div>
+        </div>
+        <div class="board-footer">
+          <div class="footer-instruction">Connect two ports <span>·</span> Drag blocks to move</div>
+          <div class="signal-legend"><span><i class="legend-on"></i> On</span><span><i class="legend-off"></i> Off</span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog class="group-dialog" id="groupDialog" aria-labelledby="groupDialogTitle">
+    <form id="groupForm">
+      <div class="dialog-heading">
+        <div><span class="dialog-eyebrow">CUSTOM COMPONENT</span><h2 id="groupDialogTitle">Choose its pins</h2></div>
+        <button class="dialog-close" id="closeGroupDialog" type="button" aria-label="Close">×</button>
+      </div>
+      <p class="dialog-description">Choose which signals to expose and give them names. Existing outside connections stay connected.</p>
+      <label class="component-name-label" for="componentName">Component name</label>
+      <input class="component-name" id="componentName" type="text" maxlength="40" placeholder="e.g. Full adder" required autocomplete="off">
+      <div class="pin-groups">
+        <fieldset><legend>Inputs</legend><p>Switches, number bits, and unconnected inputs can become pins.</p><div id="groupInputs" class="group-pin-list"></div></fieldset>
+        <fieldset><legend>Outputs</legend><p>Choose the signals this block will provide.</p><div id="groupOutputs" class="group-pin-list"></div></fieldset>
+      </div>
+      <p class="dialog-note">Pins marked “connected” preserve existing wires. New, unconnected inputs start off; deselect a switch or number bit to keep its current value inside the component.</p>
+      <p class="dialog-error" id="groupError" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="dialog-cancel" id="backToSelection" type="button">Back</button><button class="group-button" type="submit">Save component</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
